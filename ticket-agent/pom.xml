@@ -29,6 +29,17 @@
             <artifactId>agentscope-extensions-model-dashscope</artifactId>
             <version>${agentscope.version}</version>
         </dependency>
+        <!-- Spring Boot 生产部署（第 16 关） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+            <version>3.3.0</version>
+        </dependency>
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope-spring-boot-starter</artifactId>
+            <version>${agentscope.version}</version>
+        </dependency>
     </dependencies>
 
     <build>
