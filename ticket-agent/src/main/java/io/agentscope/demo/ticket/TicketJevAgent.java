@@ -121,7 +121,7 @@ public class TicketJevAgent {
 
     private static Toolkit toolkitWithQueryOrder() {
         var tk = new Toolkit();
-        tk.registerTool(new TicketTools());
+        tk.registration().tool(new TicketTools()).apply();
         return tk;
     }
 
