@@ -20,7 +20,7 @@ import java.util.List;
 public class TicketWorkspaceAgent {
 
     // HarnessAgent 带工作区：AGENTS.md 注入人格，MEMORY.md + memory/ 双层记忆，
-    // skills/ 目录存放技能，plans/ 存放计划文件。
+    // skills/ 目录存放技能，plans/ 存放计划文件
     private static final HarnessAgent AGENT = HarnessAgent.builder()
             .name("ticket-assistant")
             .agentId("ticket-assistant")

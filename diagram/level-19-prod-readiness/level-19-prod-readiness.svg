@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 860">
+  <style>
+    text { font-family: 'JetBrains Mono', 'Noto Sans SC', 'PingFang SC', 'DejaVu Sans Mono', monospace; }
+    :root {
+      --bg: #0f172a;
+      --bg-grid: #1e293b;
+      --mask: #0f172a;
+      --text: #ffffff;
+      --text-muted: #94a3b8;
+      --arrow: #64748b;
+      --color-primary-fill: rgba(8,51,68,0.4);
+      --color-primary-stroke: #22d3ee;
+      --color-secondary-fill: rgba(6,78,59,0.4);
+      --color-secondary-stroke: #34d399;
+      --color-tertiary-fill: rgba(76,29,149,0.4);
+      --color-tertiary-stroke: #a78bfa;
+      --color-accent-fill: rgba(120,53,15,0.3);
+      --color-accent-stroke: #fbbf24;
+      --color-alert-fill: rgba(136,19,55,0.4);
+      --color-alert-stroke: #fb7185;
+      --color-connector-fill: rgba(251,146,60,0.3);
+      --color-connector-stroke: #fb923c;
+      --color-neutral-fill: rgba(30,41,59,0.5);
+      --color-neutral-stroke: #94a3b8;
+      --color-highlight-fill: rgba(59,130,246,0.3);
+      --color-highlight-stroke: #60a5fa;
+    }
+  </style>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--bg-grid)" stroke-width="0.5"/>
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="var(--arrow)"/>
+    </marker>
+    <marker id="arrow-primary" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="var(--color-primary-stroke)"/>
+    </marker>
+    <marker id="arrow-alert" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="var(--color-alert-stroke)"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="var(--bg)"/>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+
+  <!-- Title -->
+  <text x="30" y="34" fill="var(--text)" font-size="16" font-weight="700">AgentScope Java 生产就绪架构分层图</text>
+  <text x="30" y="52" fill="var(--text-muted)" font-size="9">第 19 关 · 版本口径 2.0.3 / 2.0.4 / 2.1.0-SNAPSHOT · Durable 为 dev/research 非 GA</text>
+
+  <!-- Layer 1: 用户与客户端 -->
+  <rect x="40" y="80" width="920" height="85" rx="10" fill="none" stroke="var(--color-neutral-stroke)" stroke-width="1" stroke-dasharray="6,4"/>
+  <text x="52" y="100" fill="var(--color-neutral-stroke)" font-size="9" font-weight="600">用户与客户端层</text>
+  <g transform="translate(90, 110)">
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+    <text x="75" y="28" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">企业用户</text>
+    <text x="75" y="43" fill="var(--text-muted)" font-size="8" text-anchor="middle">userId / sessionId</text>
+  </g>
+  <g transform="translate(280, 110)">
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+    <text x="75" y="28" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">移动端 APP</text>
+    <text x="75" y="43" fill="var(--text-muted)" font-size="8" text-anchor="middle">iOS / Android</text>
+  </g>
+  <g transform="translate(470, 110)">
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+    <text x="75" y="28" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">企业微信 / 飞书</text>
+    <text x="75" y="43" fill="var(--text-muted)" font-size="8" text-anchor="middle">Channel 合规</text>
+  </g>
+  <g transform="translate(660, 110)">
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+    <text x="75" y="28" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">管理后台</text>
+    <text x="75" y="43" fill="var(--text-muted)" font-size="8" text-anchor="middle">运维 / 审批</text>
+  </g>
+
+  <!-- Layer 2: 接入与网关 -->
+  <rect x="40" y="190" width="920" height="85" rx="10" fill="none" stroke="var(--color-secondary-stroke)" stroke-width="1" stroke-dasharray="6,4"/>
+  <text x="52" y="210" fill="var(--color-secondary-stroke)" font-size="9" font-weight="600">接入与网关层</text>
+  <g transform="translate(90, 220)">
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+    <text x="75" y="28" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">Spring Boot 网关</text>
+    <text x="75" y="43" fill="var(--text-muted)" font-size="8" text-anchor="middle">14 个 starter</text>
+  </g>
+  <g transform="translate(280, 220)">
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+    <text x="75" y="28" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">Channel 适配器</text>
+    <text x="75" y="43" fill="var(--text-muted)" font-size="8" text-anchor="middle">钉钉 / 飞书 / 企微</text>
+  </g>
+  <g transform="translate(470, 220)">
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--color-neutral-fill)" stroke="var(--color-neutral-stroke)" stroke-width="1.5"/>
+    <text x="75" y="28" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">API 网关</text>
+    <text x="75" y="43" fill="var(--text-muted)" font-size="8" text-anchor="middle">限流 / 鉴权</text>
+  </g>
+  <g transform="translate(660, 220)">
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--color-neutral-fill)" stroke="var(--color-neutral-stroke)" stroke-width="1.5"/>
+    <text x="75" y="28" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">负载均衡</text>
+    <text x="75" y="43" fill="var(--text-muted)" font-size="8" text-anchor="middle">多副本分发</text>
+  </g>
+
+  <!-- Layer 3: Agent 应用 -->
+  <rect x="40" y="300" width="920" height="95" rx="10" fill="none" stroke="var(--color-primary-stroke)" stroke-width="1" stroke-dasharray="6,4"/>
+  <text x="52" y="320" fill="var(--color-primary-stroke)" font-size="9" font-weight="600">Agent 应用层</text>
+  <g transform="translate(90, 330)">
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+    <text x="75" y="30" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">TicketAgent</text>
+    <text x="75" y="48" fill="var(--text-muted)" font-size="8" text-anchor="middle">智能工单助手</text>
+  </g>
+  <g transform="translate(280, 330)">
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+    <text x="75" y="30" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">HarnessAgent</text>
+    <text x="75" y="48" fill="var(--text-muted)" font-size="8" text-anchor="middle">工程外壳 / 双层架构</text>
+  </g>
+  <g transform="translate(470, 330)">
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5"/>
+    <text x="75" y="30" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">ReActAgent 内核</text>
+    <text x="75" y="48" fill="var(--text-muted)" font-size="8" text-anchor="middle">call / streamEvents</text>
+  </g>
+  <g transform="translate(660, 330)">
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--color-connector-fill)" stroke="var(--color-connector-stroke)" stroke-width="1.5"/>
+    <text x="75" y="30" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">自定义 Middleware</text>
+    <text x="75" y="48" fill="var(--text-muted)" font-size="8" text-anchor="middle">Otel / 日志 / 耗时</text>
+  </g>
+
+  <!-- Layer 4: 能力中间件 -->
+  <rect x="40" y="415" width="920" height="95" rx="10" fill="none" stroke="var(--color-secondary-stroke)" stroke-width="1" stroke-dasharray="6,4"/>
+  <text x="52" y="435" fill="var(--color-secondary-stroke)" font-size="9" font-weight="600">能力中间件层</text>
+  <g transform="translate(90, 445)">
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+    <text x="75" y="30" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">工具调用 Toolkit</text>
+    <text x="75" y="48" fill="var(--text-muted)" font-size="8" text-anchor="middle">@Tool / MCP</text>
+  </g>
+  <g transform="translate(280, 445)">
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--color-alert-fill)" stroke="var(--color-alert-stroke)" stroke-width="1.5"/>
+    <text x="75" y="30" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">权限 HITL 审批</text>
+    <text x="75" y="48" fill="var(--text-muted)" font-size="8" text-anchor="middle">ALLOW / ASK / DENY</text>
+  </g>
+  <g transform="translate(470, 445)">
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5"/>
+    <text x="75" y="30" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">模型路由 ModelRegistry</text>
+    <text x="75" y="48" fill="var(--text-muted)" font-size="8" text-anchor="middle">qwen-plus / GPT / Ollama</text>
+  </g>
+  <g transform="translate(660, 445)">
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <text x="75" y="30" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">Durable 长任务</text>
+    <text x="75" y="48" fill="var(--text-muted)" font-size="8" text-anchor="middle">2.1.0-SNAPSHOT 非 GA</text>
+  </g>
+
+  <!-- Layer 5: 数据与存储 -->
+  <rect x="40" y="530" width="920" height="85" rx="10" fill="none" stroke="var(--color-tertiary-stroke)" stroke-width="1" stroke-dasharray="6,4"/>
+  <text x="52" y="550" fill="var(--color-tertiary-stroke)" font-size="9" font-weight="600">数据与存储层</text>
+  <g transform="translate(90, 560)">
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <text x="75" y="28" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">SQLite 本地库</text>
+    <text x="75" y="43" fill="var(--text-muted)" font-size="8" text-anchor="middle">Durable 持久化</text>
+  </g>
+  <g transform="translate(280, 560)">
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <text x="75" y="28" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">Redis 会话缓存</text>
+    <text x="75" y="43" fill="var(--text-muted)" font-size="8" text-anchor="middle">跨副本恢复</text>
+  </g>
+  <g transform="translate(470, 560)">
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <text x="75" y="28" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">知识库向量库</text>
+    <text x="75" y="43" fill="var(--text-muted)" font-size="8" text-anchor="middle">RAG 应用层</text>
+  </g>
+  <g transform="translate(660, 560)">
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="50" rx="5" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5"/>
+    <text x="75" y="28" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">文件对象存储</text>
+    <text x="75" y="43" fill="var(--text-muted)" font-size="8" text-anchor="middle">日志 / 附件</text>
+  </g>
+
+  <!-- Layer 6: 基础设施与运维 -->
+  <rect x="40" y="635" width="920" height="100" rx="10" fill="none" stroke="var(--color-accent-stroke)" stroke-width="1" stroke-dasharray="6,4"/>
+  <text x="52" y="655" fill="var(--color-accent-stroke)" font-size="9" font-weight="600">基础设施与运维层</text>
+  <g transform="translate(90, 665)">
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--color-accent-fill)" stroke="var(--color-accent-stroke)" stroke-width="1.5"/>
+    <text x="75" y="30" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">K8s / Docker 容器</text>
+    <text x="75" y="48" fill="var(--text-muted)" font-size="8" text-anchor="middle">多租户隔离</text>
+  </g>
+  <g transform="translate(280, 665)">
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--color-connector-fill)" stroke="var(--color-connector-stroke)" stroke-width="1.5"/>
+    <text x="75" y="30" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">Otel 监控告警</text>
+    <text x="75" y="48" fill="var(--text-muted)" font-size="8" text-anchor="middle">链路 / 耗时 / 错误</text>
+  </g>
+  <g transform="translate(470, 665)">
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--color-accent-fill)" stroke="var(--color-accent-stroke)" stroke-width="1.5"/>
+    <text x="75" y="30" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">CI/CD 流水线</text>
+    <text x="75" y="48" fill="var(--text-muted)" font-size="8" text-anchor="middle">构建 / 发布 / 回滚</text>
+  </g>
+  <g transform="translate(660, 665)">
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--mask)"/>
+    <rect x="0" y="0" width="150" height="60" rx="5" fill="var(--color-alert-fill)" stroke="var(--color-alert-stroke)" stroke-width="1.5"/>
+    <text x="75" y="30" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">安全审计日志</text>
+    <text x="75" y="48" fill="var(--text-muted)" font-size="8" text-anchor="middle">API Key 脱敏</text>
+  </g>
+
+  <!-- Layer connectors (vertical arrows between layers) -->
+  <line x1="165" y1="165" x2="165" y2="190" stroke="var(--arrow)" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="355" y1="165" x2="355" y2="190" stroke="var(--arrow)" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="165" y1="275" x2="165" y2="300" stroke="var(--color-primary-stroke)" stroke-width="1.4" marker-end="url(#arrow-primary)"/>
+  <line x1="545" y1="275" x2="545" y2="300" stroke="var(--color-primary-stroke)" stroke-width="1.4" marker-end="url(#arrow-primary)"/>
+  <line x1="165" y1="390" x2="165" y2="415" stroke="var(--arrow)" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="545" y1="390" x2="545" y2="415" stroke="var(--color-alert-stroke)" stroke-width="1.4" marker-end="url(#arrow-alert)"/>
+  <line x1="165" y1="505" x2="165" y2="530" stroke="var(--color-tertiary-stroke)" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="545" y1="505" x2="545" y2="530" stroke="var(--arrow)" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="165" y1="610" x2="165" y2="635" stroke="var(--color-accent-stroke)" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="355" y1="610" x2="355" y2="635" stroke="var(--color-accent-stroke)" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Legend -->
+  <text x="850" y="775" fill="var(--text-muted)" font-size="8" font-weight="600" text-anchor="end">图例：</text>
+  <rect x="865" y="780" width="12" height="12" rx="2" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1"/>
+  <text x="885" y="790" fill="var(--text-muted)" font-size="8" text-anchor="start">应用层</text>
+  <rect x="930" y="780" width="12" height="12" rx="2" fill="var(--color-alert-fill)" stroke="var(--color-alert-stroke)" stroke-width="1"/>
+  <text x="950" y="790" fill="var(--text-muted)" font-size="8" text-anchor="start">安全 / 非 GA</text>
+</svg>
