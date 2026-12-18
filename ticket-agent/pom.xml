@@ -63,6 +63,13 @@
             <artifactId>agentscope-extensions-rag-dify</artifactId>
             <version>2.1.0-SNAPSHOT</version>
         </dependency>
+        <!-- 显式引入 2.1.0-SNAPSHOT core，覆盖 harness 传递的 2.0.3，以使用
+             MiddlewareBase.ExtensionPoint 等新 API（第 22 关） -->
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope-core</artifactId>
+            <version>2.1.0-SNAPSHOT</version>
+        </dependency>
     </dependencies>
 
     <build>
