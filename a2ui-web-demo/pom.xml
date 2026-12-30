@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.3</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>io.agentscope.demo</groupId>
+    <artifactId>a2ui-web-demo</artifactId>
+    <version>0.1.0</version>
+    <name>AgentScope Quick Pass - A2UI Web Demo</name>
+    <description>A2UI 前后端完整实战：Spring Boot + AG-UI + A2UI Middleware + React</description>
+
+    <properties>
+        <java.version>17</java.version>
+        <agentscope.version>2.1.0-SNAPSHOT</agentscope.version>
+    </properties>
+
+    <dependencies>
+        <!-- AG-UI WebFlux starter（含 AG-UI 协议端点 /agui/run） -->
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope-agui-spring-boot-starter</artifactId>
+            <version>${agentscope.version}</version>
+        </dependency>
+
+        <!-- A2UI 中间件扩展（dev/research） -->
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope-extensions-a2ui</artifactId>
+            <version>${agentscope.version}</version>
+        </dependency>
+
+        <!-- DashScope 模型 -->
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope-extensions-model-dashscope</artifactId>
+            <version>${agentscope.version}</version>
+        </dependency>
+
+        <!-- WebFlux（SSE） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webflux</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

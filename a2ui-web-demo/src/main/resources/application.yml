@@ -1,0 +1,12 @@
+server:
+  port: 8080
+
+agentscope:
+  agui:
+    path-prefix: /agui
+    cors-enabled: true
+    cors-allowed-origins: "*"
+    default-agent-id: ticket-a2ui
+    agent-id-header: X-Agent-Id
+    run-timeout: 5m
+    server-side-memory: true
